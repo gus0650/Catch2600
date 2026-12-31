@@ -37,7 +37,7 @@ a{color:var(--yellow)}
 <body>
 <div class="stripes"></div>
 <main>
-<header><h1>CandyCatch <span>2600</span></h1><small>v1.3 Test</small></header>
+<header><h1>CandyCatch <span>2600</span></h1><small>v1.5 Test</small></header>
 <canvas id="tv" width="160" height="208" aria-label="Spielbild"></canvas>
 <div id="pad" role="slider" tabindex="0" aria-label="Paddle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div id="knob"></div></div>
 <div class="row play"><button id="fire">Paddle-Knopf</button></div>
@@ -92,7 +92,16 @@ const tvX = e => { const r = tv.getBoundingClientRect(); return ((e.clientX - r.
 pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); setX(padX(e)); });
 pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) setX(padX(e)); });
 tv.addEventListener('pointermove', e => setX(tvX(e)));
-tv.addEventListener('pointerdown', e => { tv.setPointerCapture(e.pointerId); setX(tvX(e)); fire('tv', true); });
+// Mouse: a click is the paddle button. Touch: swiping only steers, a short tap is the button.
+let tap = null;
+tv.addEventListener('pointerdown', e => {
+  tv.setPointerCapture(e.pointerId); setX(tvX(e));
+  if (e.pointerType === 'mouse') fire('tv', true); else tap = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+});
+tv.addEventListener('pointerup', e => {
+  if (tap && e.timeStamp - tap.t < 250 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 10) fire('tv', true);
+  tap = null;
+});
 
 // --- paddle button, held by any of its sources; a short tap lasts at least 3 frames ---
 const held = new Set();

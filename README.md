@@ -14,7 +14,9 @@ I wrote this game for my kids who are very little, as a training excercise to ge
 
 Press the paddle button on the title screen to start.
 
-Press RESET to return to the title screen.
+If you miss a ball, the game is over. You can still move the bat. Press the paddle button to return to the title screen.
+
+Press RESET at any time to return to the title screen.
 
 Set left difficulty switch to A to increase the speed of the ball.
 
@@ -39,6 +41,6 @@ Get [batari Basic](https://github.com/batari-Basic/batari-Basic) and [dasm](http
 
 ## Playing in the browser
 
-Open `web/index.html`. Drag the yellow knob, use the mouse, or press the arrow keys to move. The red button, a click or the space bar is the paddle button. R is RESET.
+Open `web/index.html`. Drag the yellow knob, use the mouse, or press the arrow keys to move. The red button, a click, a short tap on the picture or the space bar is the paddle button. R is RESET.
 
 The emulation in `web/core.js` comes from [Javatari.js](https://github.com/ppeccin/javatari.js) by Paulo Augusto Peccin and is licensed under the GNU AGPL v3, see `web/LICENSE-javatari.txt`.
