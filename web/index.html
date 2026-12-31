@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>CandyCatch 2600 im Browser</title>
+<meta name="claude:search" content="Spielbare Testversion von CandyCatch 2600, einem einfachen Atari-2600-Spiel, im Browser-Emulator. Man steuert einen Schläger mit einem emulierten Paddle (Regler, Maus oder Pfeiltasten) und fängt fallende Bonbons. Dunkelblaue Seite mit Regenbogenstreifen, Titelbildschirm CANDY CATCH. Ähnlich wie Kaboom oder ein vereinfachtes Breakout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#00134f;--deep:#000b33;--ink:#fff;--yellow:#ffd500;--red:#e8201c;--teal:#00c4cc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
+.stripes{height:15px;background:linear-gradient(#e8201c 0 20%,#ff8a00 0 40%,#ffd500 0 60%,#2fae2b 0 80%,#0a78e8 0)}
+main{width:min(100% - 24px,calc((100dvh - 330px)*4/3));min-width:min(100% - 24px,300px);margin:0 auto;padding:12px 0 20px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+h1{font:400 32px/1.05 "Lilita One",Rubik,sans-serif;margin:0}
+h1 span{color:var(--yellow)}
+header small{font-size:14px;opacity:.8}
+canvas{display:block;width:100%;aspect-ratio:4/3;background:#000;image-rendering:pixelated;border-radius:10px;touch-action:none;cursor:none}
+button{font:600 16px/1.2 Rubik,system-ui,sans-serif;color:var(--ink);background:var(--deep);border:0;border-radius:10px;min-height:48px;padding:8px 10px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,#pad:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+button[aria-pressed=true]{background:var(--teal);color:#00134f}
+#pad{position:relative;height:84px;margin-top:12px;background:var(--deep);border-radius:42px;touch-action:none;cursor:grab}
+#knob{position:absolute;top:8px;left:0;width:68px;height:68px;border-radius:50%;background:var(--yellow);will-change:transform}
+#knob::after{content:"";position:absolute;left:31px;top:8px;width:6px;height:24px;border-radius:3px;background:#00134f}
+.row{display:grid;gap:10px;margin-top:10px}
+.play{grid-template-columns:1fr}
+.sw{grid-template-columns:repeat(4,1fr)}
+#fire{background:var(--red);min-height:64px;font:400 24px/1 "Lilita One",Rubik,sans-serif;touch-action:none}
+#fire.on{background:#ff6a5e}
+.sw button{font-size:14px}
+p{margin:12px 0 0;font-size:14px;opacity:.85}
+a{color:var(--yellow)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stripes"></div>
+<main>
+<header><h1>CandyCatch <span>2600</span></h1><small>v1.3 Test</small></header>
+<canvas id="tv" width="160" height="208" aria-label="Spielbild"></canvas>
+<div id="pad" role="slider" tabindex="0" aria-label="Paddle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div id="knob"></div></div>
+<div class="row play"><button id="fire">Paddle-Knopf</button></div>
+<div class="row sw">
+<button id="d0" aria-pressed="false">Ball schnell</button>
+<button id="d1" aria-pressed="false">Schläger klein</button>
+<button id="rst">Reset</button>
+<button id="snd" aria-pressed="true">Ton</button>
+</div>
+<p>Regler ziehen oder über das Bild wischen, der rote Knopf startet. Am Rechner: Maus oder Pfeiltasten, Klick oder Leertaste, R für Reset.</p>
+<p>Emulation: <a href="https://github.com/ppeccin/javatari.js">Javatari.js</a> von Paulo Augusto Peccin (AGPL v3).</p>
+</main>
+<script src="core.js"></script>
+<script src="rom.js"></script>
+<script src="player.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const con = createConsole([...atob(ROM_B64)].map(c => c.charCodeAt(0)));
+
+// --- picture ---
+const tv = $('tv'), g = tv.getContext('2d');
+const img = new ImageData(new Uint8ClampedArray(con.frame.buffer), con.VW, con.VH);
+let last = 0, acc = 0;
+const STEP = 1000 / 60;
+function tick(t) {
+  acc = Math.min(acc + t - last, STEP * 4); last = t;
+  if (acc > STEP * .5) {
+    do { keys(); con.step(); acc -= STEP; } while (acc > STEP * .5);
+    g.putImageData(img, 0, 0);
+  }
+  requestAnimationFrame(tick);
+}
+
+// --- paddle: x runs 0..1 over exactly the range the game can show ---
+const LEFT = 212, RIGHT = 46;
+let x = .5;
+const pad = $('pad'), knob = $('knob');
+function setX(v) {
+  x = Math.max(0, Math.min(1, v));
+  con.paddle(LEFT + (RIGHT - LEFT) * x);
+  drawKnob();
+}
+function drawKnob() {
+  knob.style.transform = `translateX(${8 + x * (pad.clientWidth - 84)}px) rotate(${-135 + 270 * x}deg)`;
+  pad.setAttribute('aria-valuenow', Math.round(x * 100));
+}
+new ResizeObserver(drawKnob).observe(pad);
+const padX = e => { const r = pad.getBoundingClientRect(); return (e.clientX - r.left - 42) / (r.width - 84); };
+const tvX = e => { const r = tv.getBoundingClientRect(); return ((e.clientX - r.left) / r.width * 160 - 9) / 142; };
+
+pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); setX(padX(e)); });
+pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) setX(padX(e)); });
+tv.addEventListener('pointermove', e => setX(tvX(e)));
+tv.addEventListener('pointerdown', e => { tv.setPointerCapture(e.pointerId); setX(tvX(e)); fire('tv', true); });
+
+// --- paddle button, held by any of its sources; a short tap lasts at least 3 frames ---
+const held = new Set();
+function fire(who, on) {
+  if (on) { held.add(who); con.button(true); $('fire').classList.add('on'); }
+  else setTimeout(() => { held.delete(who); if (!held.size) { con.button(false); $('fire').classList.remove('on'); } }, 60);
+}
+$('fire').addEventListener('pointerdown', e => { $('fire').setPointerCapture(e.pointerId); fire('btn', true); });
+for (const t of ['pointerup', 'pointercancel']) {
+  $('fire').addEventListener(t, () => fire('btn', false));
+  tv.addEventListener(t, () => fire('tv', false));
+}
+
+// --- console switches ---
+[0, 1].forEach(n => {
+  const b = $('d' + n);
+  if (con.difficulty(n)) con.toggleDifficulty(n);          // start both on B, as the README describes
+  b.onclick = () => { con.toggleDifficulty(n); b.setAttribute('aria-pressed', !!con.difficulty(n)); };
+});
+const reset = () => { con.reset(true); setTimeout(() => con.reset(false), 80); };
+$('rst').onclick = reset;
+
+// --- keyboard ---
+const down = {};
+addEventListener('keydown', e => {
+  if (['ArrowLeft', 'ArrowRight'].includes(e.code)) { down[e.code] = 1; e.preventDefault(); }
+  else if (e.code === 'Space' && !(document.activeElement instanceof HTMLButtonElement && document.activeElement.id !== 'fire')) { e.preventDefault(); if (!e.repeat) fire('key', true); }
+  else if (e.code === 'KeyR' && !e.repeat && !e.ctrlKey && !e.metaKey) reset();
+});
+addEventListener('keyup', e => { delete down[e.code]; if (e.code === 'Space') fire('key', false); });
+addEventListener('blur', () => { for (const k in down) delete down[k]; fire('key', false); });
+function keys() {
+  const d = (down.ArrowRight || 0) - (down.ArrowLeft || 0);
+  if (d) setX(x + d * .02);
+}
+
+// --- sound: TIA samples (31440 Hz) resampled to the device rate ---
+let ac, on = true;
+function audio() {
+  if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+  const A = window.AudioContext || window.webkitAudioContext;
+  if (!A) return;
+  ac = new A(); ac.resume();
+  const p = ac.createScriptProcessor(1024, 1, 1), step = 31440 / ac.sampleRate;
+  let pos = 0, cur = 0;
+  con.dropTo(1200);
+  p.onaudioprocess = e => {
+    const o = e.outputBuffer.getChannelData(0);
+    if (con.buffered() > 5000) con.dropTo(1600);
+    for (let i = 0; i < o.length; i++) {
+      for (pos += step; pos >= 1; pos--) { const s = con.sample(); if (s !== null) cur = s; }
+      o[i] = on ? cur * .4 : 0;
+    }
+  };
+  p.connect(ac.destination);
+  window._keep = p;
+}
+for (const t of ['pointerup', 'touchend', 'keydown']) addEventListener(t, () => { try { audio(); } catch (e) {} }, true);
+$('snd').onclick = () => { on = !on; $('snd').setAttribute('aria-pressed', on); };
+
+setX(.5);
+requestAnimationFrame(t => { last = t; tick(t); });
+}
+</script>
+</body>
+</html>

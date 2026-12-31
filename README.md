@@ -21,3 +21,24 @@ Set left difficulty switch to A to increase the speed of the ball.
 Set right difficulty switch to A to halve the size of the paddle.
 
 Enjoy!
+
+## What is in this repository
+
+- `catch.bas` - the game source (batari Basic)
+- `bin/catch.bas.bin` - the finished 4 KB ROM
+- `web/` - browser version with paddle emulation
+- `build.sh` - builds the ROM and updates the browser version
+- `CandyCatch2600-Cover.png` - cover artwork
+- `NOTES.md` - technical notes, `TODO.md` - open points
+
+## Building
+
+Get [batari Basic](https://github.com/batari-Basic/batari-Basic) and [dasm](https://github.com/dasm-assembler/dasm), run `make` in both, and copy the `dasm` program into the batari Basic folder. Then:
+
+    bB=/path/to/batari-Basic ./build.sh
+
+## Playing in the browser
+
+Open `web/index.html`. Drag the yellow knob, use the mouse, or press the arrow keys to move. The red button, a click or the space bar is the paddle button. R is RESET.
+
+The emulation in `web/core.js` comes from [Javatari.js](https://github.com/ppeccin/javatari.js) by Paulo Augusto Peccin and is licensed under the GNU AGPL v3, see `web/LICENSE-javatari.txt`.
