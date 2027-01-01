@@ -6,7 +6,7 @@ written in Batari BASIC
 by Gustaf Stechmann
 in 2025.
 
-This is a very simple game where you must control a bat left/right using the paddle controller, and catch candies falling from the sky.
+This is a very simple game where you must control a bucket left/right using the paddle controller, and catch candies falling from the sky.
 
 Think of it as a very much simplified version of "Breakout" or "Kaboom!".
 
@@ -16,13 +16,13 @@ Press the paddle button on the title screen to start.
 
 From 10 points on, the candies fall at a slight angle and bounce off the edges of the screen.
 
-If you miss a candy, the game is over. You can still move the bat. Press the paddle button to return to the title screen.
+If you miss a candy, the game is over. You can still move the bucket. Press the paddle button to return to the title screen.
 
 Press RESET at any time to return to the title screen.
 
 Set left difficulty switch to A to increase the speed of the candies.
 
-Set right difficulty switch to A to halve the size of the paddle.
+Set right difficulty switch to A to halve the size of the bucket.
 
 Enjoy!
 
