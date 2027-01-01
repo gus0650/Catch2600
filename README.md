@@ -33,7 +33,7 @@ Enjoy!
 - `code/web/` - browser version with paddle emulation
 - `code/build.sh` - builds the ROM and updates the browser version
 - `promo/` - cover artwork (`splashart.png`) and the Itch.io description (`blurb.txt`)
-- `screenshots/` - pictures of the current version
+- `screenshots/` - title screen and gameplay. The trails behind candy and bucket were added to show movement, they are not in the game.
 - `NOTES.md` - technical notes, `TODO.md` - open points, `MILESTONES.md` - versions and their features
 
 ## Building
