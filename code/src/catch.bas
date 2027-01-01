@@ -51,7 +51,7 @@ titlestart
  rem hide score (same color as background)
  scorecolor=02
 
- rem hide paddle and candy (the ball is not used)
+ rem hide bucket and candy (the ball is not used)
  player0y=200
  player1y=200
  bally=200
@@ -151,7 +151,7 @@ nextframe
 
  goto main
 
- rem --- ball missed: bat still moves, paddle button returns to title ---
+ rem --- candy missed: bucket still moves, paddle button returns to title ---
 gameover
  if !joy0right then released=1: goto nextframe
  if released=1 then goto titlestart

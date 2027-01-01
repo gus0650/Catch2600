@@ -28,22 +28,22 @@ Enjoy!
 
 ## What is in this repository
 
-- `catch.bas` - the game source (batari Basic)
-- `bin/catch.bas.bin` - the finished 4 KB ROM
-- `web/` - browser version with paddle emulation
-- `build.sh` - builds the ROM and updates the browser version
-- `CandyCatch2600-Cover.png` - cover artwork
-- `blurb.txt` - description text for the Itch.io page
-- `NOTES.md` - technical notes, `TODO.md` - open points
+- `code/src/catch.bas` - the game source (batari Basic)
+- `code/bin/candycatch.a26` - the finished 4 KB ROM
+- `code/web/` - browser version with paddle emulation
+- `code/build.sh` - builds the ROM and updates the browser version
+- `promo/` - cover artwork (`splashart.png`) and the Itch.io description (`blurb.txt`)
+- `screenshots/` - pictures of the current version
+- `NOTES.md` - technical notes, `TODO.md` - open points, `MILESTONES.md` - versions and their features
 
 ## Building
 
 Get [batari Basic](https://github.com/batari-Basic/batari-Basic) and [dasm](https://github.com/dasm-assembler/dasm), run `make` in both, and copy the `dasm` program into the batari Basic folder. Then:
 
-    bB=/path/to/batari-Basic ./build.sh
+    bB=/path/to/batari-Basic code/build.sh
 
 ## Playing in the browser
 
-Open `web/index.html`. Drag the yellow knob, use the mouse, or press the arrow keys to move. The red button, a click, a short tap on the picture or the space bar is the paddle button. R is RESET.
+Open `code/web/index.html`. Drag the yellow knob, use the mouse, or press the arrow keys to move. The red button, a click, a short tap on the picture or the space bar is the paddle button. R is RESET.
 
-The emulation in `web/core.js` comes from [Javatari.js](https://github.com/ppeccin/javatari.js) by Paulo Augusto Peccin and is licensed under the GNU AGPL v3, see `web/LICENSE-javatari.txt`.
+The emulation in `code/web/core.js` comes from [Javatari.js](https://github.com/ppeccin/javatari.js) by Paulo Augusto Peccin and is licensed under the GNU AGPL v3, see `code/web/LICENSE-javatari.txt`.
