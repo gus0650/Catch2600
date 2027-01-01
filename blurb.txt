@@ -1,0 +1,22 @@
+CandyCatch 2600 is a very simple game for the Atari 2600.
+
+Candies are falling from the sky! Move your bucket left and right with the paddle controller and catch them. Think of it as a very much simplified version of "Breakout" or "Kaboom!".
+
+I wrote this game for my kids, who are very little, as a training exercise to get used to the paddle controller.
+
+How to play
+
+- Press the paddle button to start.
+- Every candy you catch gives you one point.
+- From 10 points on, the candies fall at an angle and bounce off the edges of the screen.
+- Miss one candy and the game is over. Press the button to return to the title screen.
+
+Console switches
+
+- Left difficulty switch on A: candies fall faster
+- Right difficulty switch on A: your bucket is only half as wide
+- RESET: back to the title screen
+
+Written in batari Basic by Gustaf Stechmann.
+
+Enjoy!

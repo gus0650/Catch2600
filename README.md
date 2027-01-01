@@ -33,6 +33,7 @@ Enjoy!
 - `web/` - browser version with paddle emulation
 - `build.sh` - builds the ROM and updates the browser version
 - `CandyCatch2600-Cover.png` - cover artwork
+- `blurb.txt` - description text for the Itch.io page
 - `NOTES.md` - technical notes, `TODO.md` - open points
 
 ## Building
